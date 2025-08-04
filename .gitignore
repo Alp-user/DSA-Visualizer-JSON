@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+program
+*.o
+*.a
+*.so
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Crush directory
+.crush/
+
+# Compilation database
+compile_commands.json
+
+# OS files
+.DS_Store
+Thumbs.db
