@@ -51,11 +51,6 @@ struct NodeA : public AbstractNode {
 //     return next_ptrs;
 // }
 
-json JsonManager::data;
-unsigned int AbstractNode::global_id = 0;
-unsigned int JsonManager::total_listeners = 0;
-unordered_map<unsigned int,graph> graph::graph_dsas = {};
-
 int main(){
   NodeA<int>* root_ptr = new NodeA<int>(4, 
       new NodeA<int>(3, new NodeA<int>(5), new NodeA<int>(6, nullptr, nullptr)),
@@ -70,10 +65,15 @@ int main(){
   delete root_ptr->left->right;
   root_ptr->left->right = nullptr;
   first_listener.graph_listen(current);
+  std::cout<<"Label changes below"<<std::endl;
   root_ptr->data = 18;
   root_ptr->left->data = 900;
   root_ptr->left->right = new NodeA<int>(8, nullptr, new NodeA<int>(892, nullptr, root_ptr));
   first_listener.graph_listen(current);
+
+  Listener second_listener;
+  second_listener.graph_listen(root_ptr->left);
+  second_listener.graph_listen(root_ptr->left->right);
 
   std::string pretty_json = JsonManager::data.dump(4);
   std::cout << "\nPretty JSON:\n" << pretty_json << std::endl;

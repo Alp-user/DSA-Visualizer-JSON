@@ -1,6 +1,7 @@
 #ifndef INTERFACE_H
 #define INTERFACE_H
 
+#include <cstdlib>
 #include <iostream>
 #include <vector>
 #include <string>
@@ -11,6 +12,7 @@
 #include <unordered_set>
 #include <queue>
 #include <thread>
+#include <csignal>
 
 #define L(x) ("L" + std::to_string(x))
 #define DELIMETER ===
@@ -51,10 +53,17 @@ private:
 public:
   Listener(): listener_id(JsonManager::listener_update(GRAPH_TREE)){
     graph::graph_dsas[listener_id] = graph();
+    if(listener_id == 0){
+      std::atexit(JsonManager::save_json_atexit);
+      std::signal(SIGINT, JsonManager::save_json_signal);
+      std::signal(SIGTERM, JsonManager::save_json_signal);
+      std::signal(SIGSEGV, JsonManager::save_json_signal);
+      std::signal(SIGFPE, JsonManager::save_json_signal);
+    }
   }
 
   void graph_listen(const AbstractNode *node_ptr){
-    JsonManager::listener_update(GRAPH_TREE);
+    //JsonManager::listener_update(GRAPH_TREE);
     if(JsonManager::data["bases"][L(listener_id)].empty() == true){
       user_to_graph(node_ptr);
     }
@@ -91,7 +100,7 @@ public:
           visited.insert(ptr->node_id);
         }
         string weight = active_ptr->weightify(ptr);
-        current_adjacency_array.push_back({std::to_string(ptr->node_id),weight});
+        current_adjacency_array.push_back({{std::to_string(ptr->node_id),weight}});
         current_graph.add_edge(active_ptr->node_id, ptr->node_id, std::move(weight));
       }
     }
@@ -172,7 +181,7 @@ public:
       auto node_id = added_nodes_vec[i];
       auto& node_info = new_graph.node_list.at(node_id);
       std::cout << "  - Added node: id=" << node_id << ", label='" << node_info.node.label << "'" << std::endl;
-      added_nodes.push_back({"id", added_nodes_vec[i]});
+      added_nodes.push_back({{"id", added_nodes_vec[i]}});
     }
 
     std::cout << "Removed nodes: " << removed_nodes_vec.size() << std::endl;
@@ -180,7 +189,7 @@ public:
       auto node_id = removed_nodes_vec[i];
       auto& node_info = current_graph.node_list.at(node_id);
       std::cout << "  - Removed node: id=" << node_id << ", label='" << node_info.node.label << "'" << std::endl;
-      removed_nodes.push_back({"id", removed_nodes_vec[i]});
+      removed_nodes.push_back({{"id", removed_nodes_vec[i]}});
     }
 
     std::cout << "Added edges: " << added_edges_vec.size() << std::endl;
@@ -207,7 +216,7 @@ public:
       auto& old_label = current_graph.node_list.at(node_id).node.label;
       auto& new_label = new_graph.node_list.at(node_id).node.label;
       std::cout << "  - Label change: node_id=" << node_id << ", old='" << old_label << "', new='" << new_label << "'" << std::endl;
-      removed_edges.push_back({{"id", labels_changed_vec[i].first},
+      labels_changed.push_back({{"id", labels_changed_vec[i].first},
           {"label", current_graph.node_list.at(labels_changed_vec[i].first).node.label
           +"==="+
           new_graph.node_list.at(labels_changed_vec[i].first).node.label}});
@@ -218,7 +227,7 @@ public:
       auto& old_edge = current_graph.edge_list.at(weights_changed_vec[i].first);
       auto& new_edge = new_graph.edge_list.at(weights_changed_vec[i].second);
       std::cout << "  - Weight change: edge from=" << new_edge.from_id << " to=" << new_edge.to_id << ", old='" << old_edge.weight << "', new='" << new_edge.weight << "'" << std::endl;
-      removed_edges.push_back({{"id", new_graph.edge_list.at(weights_changed_vec[i].second).from_id},
+      weights_changed.push_back({{"id", new_graph.edge_list.at(weights_changed_vec[i].second).from_id},
           {"id", new_graph.edge_list.at(weights_changed_vec[i].second).to_id},
           {"label",current_graph.edge_list.at(weights_changed_vec[i].first).weight
           +"==="+
@@ -228,9 +237,6 @@ public:
     graph::graph_dsas[listener_id] = new_graph;//change this so that not copied every single time!!!
     std::cout << "--- Finished comparing graphs ---" << std::endl;
   }
-
-
-
 };
 
     

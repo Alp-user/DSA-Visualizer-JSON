@@ -1,10 +1,12 @@
 #ifndef JSON_CONVERTER_H
 #define JSON_CONVERTER_H
 
+#include <fstream>
 #include <unordered_map>
 #include <string>
 #include <vector>
 #include <json.hpp>
+#include <iostream>
 
 #define L(x) ("L" + std::to_string(x))
 
@@ -111,16 +113,39 @@ public:
       data["diffs"]["L0"] = json::array();
 
       data["specifiers"]["types"].push_back(type);
+      return total_listeners++;
     }
     else{
       data["specifiers"]["total_listeners"] = total_listeners + 1;
       data["specifiers"]["types"].push_back(type);
       data["bases"][L(total_listeners)];
       data["diffs"][L(total_listeners)] = json::array();
+      return total_listeners;
     }
-    return total_listeners++;
+  }
+
+  static void save_json_atexit(){
+    std::ofstream dsa_file("ds.txt");
+    if(!dsa_file.is_open()){
+      std::cerr<<"Could not create the file!"<<std::endl;
+    }
+    std::cout<<"Saving data before exit"<<std::endl;
+    dsa_file << JsonManager::data.dump(4);
+    dsa_file.close();
+  }
+
+  static void save_json_signal(int signal_id){
+    std::ofstream dsa_file("ds.txt");
+    if(!dsa_file.is_open()){
+      std::cerr<<"Could not create the file!"<<std::endl;
+    }
+    std::cout<<"Saving data before crash"<<std::endl;
+    dsa_file << JsonManager::data.dump(4);
+    dsa_file.close();
+    std::exit(signal_id);
   }
 };
+
 
 
 

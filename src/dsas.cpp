@@ -114,6 +114,7 @@ void graph::debug_print() const {
 }
 
 
+unordered_map<unsigned int,graph> graph::graph_dsas = {};
 
 
 

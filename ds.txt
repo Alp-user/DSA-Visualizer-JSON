@@ -1,0 +1,184 @@
+{
+    "bases": {
+        "L0": {
+            "0": [
+                {
+                    "3": "6Node data: 4"
+                }
+            ],
+            "1": [],
+            "2": [
+                {
+                    "1": "3Node data: 5"
+                },
+                {
+                    "0": "3Node data: 6"
+                }
+            ],
+            "3": [
+                {
+                    "2": "4Node data: 3"
+                }
+            ],
+            "root": 3
+        },
+        "L1": {
+            "1": [],
+            "2": [
+                {
+                    "1": "900Node data: 5"
+                },
+                {
+                    "5": "900Node data: 8"
+                }
+            ],
+            "3": [
+                {
+                    "2": "18Node data: 900"
+                }
+            ],
+            "4": [
+                {
+                    "3": "892Node data: 18"
+                }
+            ],
+            "5": [
+                {
+                    "4": "8Node data: 892"
+                }
+            ],
+            "root": 2
+        }
+    },
+    "diffs": {
+        "L0": [
+            {
+                "added_edges": [],
+                "added_nodes": [],
+                "labels_changed": [],
+                "removed_edges": [],
+                "removed_nodes": [],
+                "root_id": 3,
+                "weights_changed": []
+            },
+            {
+                "added_edges": [],
+                "added_nodes": [],
+                "labels_changed": [],
+                "removed_edges": [
+                    {
+                        "from_id": 2,
+                        "to_id": 0,
+                        "weight": "3Node data: 6"
+                    },
+                    {
+                        "from_id": 0,
+                        "to_id": 3,
+                        "weight": "6Node data: 4"
+                    }
+                ],
+                "removed_nodes": [
+                    {
+                        "id": 0
+                    }
+                ],
+                "root_id": 3,
+                "weights_changed": []
+            },
+            {
+                "added_edges": [
+                    {
+                        "from_id": 4,
+                        "to_id": 3,
+                        "weight": "892Node data: 18"
+                    },
+                    {
+                        "from_id": 5,
+                        "to_id": 4,
+                        "weight": "8Node data: 892"
+                    },
+                    {
+                        "from_id": 2,
+                        "to_id": 5,
+                        "weight": "900Node data: 8"
+                    }
+                ],
+                "added_nodes": [
+                    {
+                        "id": 4
+                    },
+                    {
+                        "id": 5
+                    }
+                ],
+                "labels_changed": [
+                    {
+                        "id": 2,
+                        "label": "Node data: 3===Node data: 900"
+                    },
+                    {
+                        "id": 3,
+                        "label": "Node data: 4===Node data: 18"
+                    }
+                ],
+                "removed_edges": [],
+                "removed_nodes": [],
+                "root_id": 3,
+                "weights_changed": [
+                    {
+                        "id": 2,
+                        "label": "3Node data: 5===900Node data: 5"
+                    },
+                    {
+                        "id": 3,
+                        "label": "4Node data: 3===18Node data: 900"
+                    }
+                ]
+            }
+        ],
+        "L1": [
+            {
+                "added_edges": [],
+                "added_nodes": [],
+                "labels_changed": [],
+                "removed_edges": [],
+                "removed_nodes": [],
+                "root_id": 5,
+                "weights_changed": []
+            }
+        ]
+    },
+    "nodes": [
+        {
+            "id": 0,
+            "label": "Node data: 6"
+        },
+        {
+            "id": 1,
+            "label": "Node data: 5"
+        },
+        {
+            "id": 2,
+            "label": "Node data: 3"
+        },
+        {
+            "id": 3,
+            "label": "Node data: 4"
+        },
+        {
+            "id": 4,
+            "label": "Node data: 892"
+        },
+        {
+            "id": 5,
+            "label": "Node data: 8"
+        }
+    ],
+    "specifiers": {
+        "total_listeners": 2,
+        "types": [
+            0,
+            0
+        ]
+    }
+}
