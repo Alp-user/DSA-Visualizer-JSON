@@ -60,20 +60,20 @@ int main(){
 
   AbstractNode* current = root_ptr;
   Listener first_listener;
-  first_listener.graph_listen(current);
-  first_listener.graph_listen(current);
+  first_listener.graph_listen(current, "first_call");
+  first_listener.graph_listen(current, "second_call");
   delete root_ptr->left->right;
   root_ptr->left->right = nullptr;
-  first_listener.graph_listen(current);
+  first_listener.graph_listen(current,"third_call");
   std::cout<<"Label changes below"<<std::endl;
   root_ptr->data = 18;
   root_ptr->left->data = 900;
   root_ptr->left->right = new NodeA<int>(8, nullptr, new NodeA<int>(892, nullptr, root_ptr));
-  first_listener.graph_listen(current);
+  first_listener.graph_listen(current, "fourth_call");
 
   Listener second_listener;
-  second_listener.graph_listen(root_ptr->left);
-  second_listener.graph_listen(root_ptr->left->right);
+  second_listener.graph_listen(root_ptr->left,"fifth_call");
+  second_listener.graph_listen(root_ptr->left->right, "sixth_call");
 
   std::string pretty_json = JsonManager::data.dump(4);
   std::cout << "\nPretty JSON:\n" << pretty_json << std::endl;

@@ -62,17 +62,17 @@ public:
     }
   }
 
-  void graph_listen(const AbstractNode *node_ptr){
+  void graph_listen(const AbstractNode *node_ptr, const char* note = ""){
     //JsonManager::listener_update(GRAPH_TREE);
     if(JsonManager::data["bases"][L(listener_id)].empty() == true){
-      user_to_graph(node_ptr);
+      user_to_graph(node_ptr, note);
     }
     else{
-      user_graph_comparision(node_ptr);
+      user_graph_comparision(node_ptr, note);
     }
   }
 
-  void user_to_graph(const AbstractNode* node_ptr){
+  void user_to_graph(const AbstractNode* node_ptr, const char* note = ""){
     queue<const AbstractNode*> bfs_queue;
     unordered_set<unsigned int>  visited;
 
@@ -82,6 +82,7 @@ public:
     bfs_queue.push(node_ptr);
     visited.insert(node_ptr->node_id);
     current_json_map["root"] = node_ptr->node_id;
+    current_json_map["note"] = note;
 
 
     const AbstractNode* active_ptr;
@@ -107,7 +108,7 @@ public:
     current_graph.debug_print();
   } 
 
-  void user_graph_comparision(const AbstractNode* node_ptr){
+  void user_graph_comparision(const AbstractNode* node_ptr, const char* note = ""){
     queue<const AbstractNode*> bfs_queue;
     unordered_set<unsigned int>  visited;
     graph new_graph;
@@ -132,10 +133,10 @@ public:
       }
     }
     new_graph.debug_print();
-    compare_graphs(new_graph, node_ptr);
+    compare_graphs(new_graph, node_ptr, note);
   } 
 
-  void compare_graphs(graph& new_graph, const AbstractNode* node_ptr){
+  void compare_graphs(graph& new_graph, const AbstractNode* node_ptr, const char* note = ""){
     std::cout << "--- Comparing Graphs ---" << std::endl;
     std::cout << "New graph:" << std::endl;
     auto &current_graph = graph::graph_dsas[listener_id];
@@ -175,6 +176,7 @@ public:
     t2.join();
     std::cout << "\n--- Populating JSON diff ---" << std::endl;
     current_object["root_id"] = node_ptr->node_id;
+    current_object["note"] = note;
 
     std::cout << "Added nodes: " << added_nodes_vec.size() << std::endl;
     for(size_t i = 0; i<added_nodes_vec.size(); i++){
