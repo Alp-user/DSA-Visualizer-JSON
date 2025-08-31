@@ -229,8 +229,8 @@ public:
       auto& old_edge = current_graph.edge_list.at(weights_changed_vec[i].first);
       auto& new_edge = new_graph.edge_list.at(weights_changed_vec[i].second);
       std::cout << "  - Weight change: edge from=" << new_edge.from_id << " to=" << new_edge.to_id << ", old='" << old_edge.weight << "', new='" << new_edge.weight << "'" << std::endl;
-      weights_changed.push_back({{"id", new_graph.edge_list.at(weights_changed_vec[i].second).from_id},
-          {"id", new_graph.edge_list.at(weights_changed_vec[i].second).to_id},
+      weights_changed.push_back({{"from_id", new_graph.edge_list.at(weights_changed_vec[i].second).from_id},
+          {"to_id", new_graph.edge_list.at(weights_changed_vec[i].second).to_id},
           {"label",current_graph.edge_list.at(weights_changed_vec[i].first).weight
           +"==="+
           new_graph.edge_list.at(weights_changed_vec[i].second).weight}});

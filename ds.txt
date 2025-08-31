@@ -3,25 +3,36 @@
         "L0": {
             "0": [
                 {
-                    "3": "6Node data: 4"
+                    "2": "2"
                 }
             ],
             "1": [],
             "2": [
                 {
-                    "1": "3Node data: 5"
+                    "3": "3"
                 },
                 {
-                    "0": "3Node data: 6"
+                    "1": "1"
+                },
+                {
+                    "2": "2"
                 }
             ],
             "3": [
                 {
-                    "2": "4Node data: 3"
+                    "4": "5"
+                },
+                {
+                    "3": "3"
+                },
+                {
+                    "5": "4"
                 }
             ],
+            "4": [],
+            "5": [],
             "note": "first_call",
-            "root": 3
+            "root": 0
         },
         "L1": {
             "1": [],
@@ -131,12 +142,14 @@
                 "root_id": 3,
                 "weights_changed": [
                     {
-                        "id": 2,
-                        "label": "3Node data: 5===900Node data: 5"
+                        "from_id": 2,
+                        "label": "3Node data: 5===900Node data: 5",
+                        "to_id": 1
                     },
                     {
-                        "id": 3,
-                        "label": "4Node data: 3===18Node data: 900"
+                        "from_id": 3,
+                        "label": "4Node data: 3===18Node data: 900",
+                        "to_id": 2
                     }
                 ]
             }
@@ -157,27 +170,27 @@
     "nodes": [
         {
             "id": 0,
-            "label": "Node data: 6"
+            "label": "0"
         },
         {
             "id": 1,
-            "label": "Node data: 5"
+            "label": "1"
         },
         {
             "id": 2,
-            "label": "Node data: 3"
+            "label": "2"
         },
         {
             "id": 3,
-            "label": "Node data: 4"
+            "label": "3"
         },
         {
             "id": 4,
-            "label": "Node data: 892"
+            "label": "4"
         },
         {
             "id": 5,
-            "label": "Node data: 8"
+            "label": "5"
         }
     ],
     "specifiers": {
